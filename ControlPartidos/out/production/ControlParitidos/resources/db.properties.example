@@ -1,0 +1,6 @@
+# Copiar este archivo a db.properties y ajustar los valores
+# Ubicación: src/resources/db.properties
+
+db.url=jdbc:postgresql://localhost:5432/control_partidos
+db.user=postgres
+db.password=postgres

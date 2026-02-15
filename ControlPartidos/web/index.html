@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Partidos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Control de Partidos</h1>
+      <p class="subtitle">Precio por partido · Reparto entre jugadores · Goles · Saldos · En la nube (Supabase)</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="usuarios">Usuarios / Jugadores</button>
+      <button type="button" class="tab" data-tab="partidos">Partidos</button>
+      <button type="button" class="tab" data-tab="goles">Goles</button>
+      <button type="button" class="tab" data-tab="movimientos">Movimientos</button>
+    </nav>
+
+    <main class="content">
+      <!-- Usuarios -->
+      <section id="panel-usuarios" class="panel active">
+        <div class="panel-header">
+          <h2>Usuarios / Jugadores</h2>
+          <button type="button" class="btn btn-primary" id="btn-nuevo-usuario">+ Nuevo</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Nombre</th><th>Saldo</th><th></th></tr>
+            </thead>
+            <tbody id="tbody-usuarios"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Partidos -->
+      <section id="panel-partidos" class="panel">
+        <div class="panel-header">
+          <h2>Partidos</h2>
+          <button type="button" class="btn btn-primary" id="btn-nuevo-partido">+ Nuevo partido</button>
+        </div>
+        <p class="panel-desc">Precio del partido: asígnalo al crear o editar. Agrega jugadores y usa &quot;Distribuir costo&quot; para repartir el monto entre ellos (se descuenta del saldo de cada uno).</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Nombre</th><th>Fecha</th><th>Precio</th><th>Resultado</th><th>Jugadores</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tbody-partidos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Goles -->
+      <section id="panel-goles" class="panel">
+        <div class="panel-header">
+          <h2>Goles</h2>
+          <button type="button" class="btn btn-primary" id="btn-nuevo-gol">+ Registrar gol</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Partido</th><th>Minuto</th><th>Equipo</th><th>Jugador</th><th></th></tr>
+            </thead>
+            <tbody id="tbody-goles"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Movimientos -->
+      <section id="panel-movimientos" class="panel">
+        <div class="panel-header">
+          <h2>Movimientos / Pagos</h2>
+          <button type="button" class="btn btn-primary" id="btn-nuevo-movimiento">+ Pago anticipado</button>
+        </div>
+        <div class="filters">
+          <label>Usuario: <select id="filter-usuario-mov"></select></label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Fecha</th><th>Tipo</th><th>Monto</th><th>Descripción</th></tr>
+            </thead>
+            <tbody id="tbody-movimientos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modales -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Formulario</h3>
+        <button type="button" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
